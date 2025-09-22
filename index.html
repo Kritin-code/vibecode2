@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resonance AI - Home</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">Resonance AI</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-layout">
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Unlock Your Authentic Self</h1>
+            <p>Practice for your next big interview with an AI that adapts to you.</p>
+            <a href="interview.html" class="cta-button">Start New Interview</a>
+        </div>
+    </section>
+
+    <aside class="history-panel">
+        <h2>Conversation History</h2>
+        <div class="history-list">
+            <a href="#" class="history-item">
+                <p class="history-title">Interview Session 1</p>
+                <p class="history-date">Sep 22, 2025</p>
+            </a>
+            <a href="#" class="history-item">
+                <p class="history-title">Quick Technical Screen</p>
+                <p class="history-date">Sep 21, 2025</p>
+            </a>
+            <a href="#" class="history-item">
+                <p class="history-title">Behavioral Practice</p>
+                <p class="history-date">Sep 19, 2025</p>
+            </a>
+            <a href="#" class="history-item disabled">
+                <p class="history-title">Follow-up Questions</p>
+                <p class="history-date">Sep 18, 2025</p>
+            </a>
+        </div>
+    </aside>
+</main>
+    <div id="wild-effect-button" title="Activate Random Wild Mode">✨</div>
+
+<script>
+    const body = document.body;
+    const wildButton = document.getElementById('wild-effect-button');
+    let effectTimeout;
+
+    // Array of all available effect names
+    const effects = ['rave', 'confetti', 'strobe', 'matrix', 'warp'];
+
+    wildButton.addEventListener('click', () => {
+        // Prevent clicking again while an effect is active
+        if (body.className.includes('effect-')) {
+            return;
+        }
+
+        // 1. Pick a random effect from the array
+        const randomEffect = effects[Math.floor(Math.random() * effects.length)];
+        
+        // 2. Add the corresponding class to the body
+        body.classList.add(`effect-${randomEffect}`);
+
+        // 3. If the chosen effect is confetti, run the JS function
+        if (randomEffect === 'confetti') {
+            launchConfetti();
+        }
+
+        // 4. Set a timer to clean up after 10 seconds
+        effectTimeout = setTimeout(() => {
+            body.classList.remove(`effect-${randomEffect}`);
+            if (randomEffect === 'confetti') {
+                const confettiPieces = document.querySelectorAll('.confetti-piece');
+                confettiPieces.forEach(c => c.remove());
+            }
+        }, 10000); // 10,000 milliseconds = 10 seconds
+    });
+
+    // Function to generate JavaScript-driven confetti
+    function launchConfetti() {
+        const confettiCount = 150;
+        for (let i = 0; i < confettiCount; i++) {
+            const confettiPiece = document.createElement('div');
+            confettiPiece.classList.add('confetti-piece');
+            confettiPiece.style.left = `${Math.random() * 100}vw`;
+            confettiPiece.style.animationDuration = `${Math.random() * 3 + 2}s`;
+            confettiPiece.style.animationDelay = `${Math.random() * 2}s`;
+            confettiPiece.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+            body.appendChild(confettiPiece);
+        }
+    }
+</script>
+
+</body>
+</html>

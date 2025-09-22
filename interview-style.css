@@ -1,0 +1,252 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --primary-color: #6a11cb;
+    --secondary-color: #2575fc;
+    --background-color: #121212;
+    --surface-color: #1e1e1e;
+    --text-color: #e0e0e0;
+    --border-color: #444;
+    --listening-glow: #ff4d4d;
+    --processing-glow: #2575fc;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* --- Main Interview Container --- */
+.interview-container {
+    width: 100%;
+    max-width: 1200px;
+    background: var(--surface-color);
+    border-radius: 15px;
+    padding: 30px 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--border-color);
+    text-align: center;
+}
+
+/* --- Header --- */
+.interview-header {
+    margin-bottom: 30px;
+}
+
+.interview-header h1 {
+    margin: 0;
+    font-weight: 600;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.interview-header p {
+    margin: 5px 0 0;
+    font-size: 0.9em;
+    color: #aaa;
+}
+
+/* --- Video & Status Elements --- */
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 2px solid var(--border-color);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#user-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* Mirrors the video for a natural feel */
+}
+
+.status-indicator {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+    font-size: 0.9em;
+    box-sizing: border-box;
+    transition: background-color 0.3s;
+}
+
+/* --- Dynamic Status Styling (to be controlled by JavaScript) --- */
+.video-container.listening {
+    border-color: var(--listening-glow);
+    box-shadow: 0 0 15px var(--listening-glow);
+}
+
+.video-container.processing {
+    border-color: var(--processing-glow);
+    box-shadow: 0 0 15px var(--processing-glow);
+}
+
+/* --- AI Question & Control Button --- */
+.ai-question-box {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    font-size: 1.1em;
+    line-height: 1.6;
+    border-left: 4px solid var(--secondary-color);
+    text-align: left;
+}
+
+button#control-button {
+    display: inline-block;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button#control-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Responsive Design for Mobile --- */
+@media (max-width: 600px) {
+    .interview-container {
+        padding: 20px;
+    }
+}
+/* --- New Two-Column Layout --- */
+.interview-layout {
+    display: flex;
+    gap: 30px; /* Space between the two columns */
+    width: 100%;
+}
+
+.left-panel {
+    flex: 3; /* Takes up 3 parts of the space */
+    display: flex;
+    flex-direction: column;
+}
+
+.right-panel {
+    flex: 2; /* Takes up 2 parts of the space */
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Chat Container Styling --- */
+.chat-container {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding: 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-container h3 {
+    margin-top: 0;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.chat-history {
+    flex-grow: 1;
+    overflow-y: auto; /* Adds a scrollbar when content overflows */
+    padding-right: 10px;
+}
+
+/* Individual Chat Message Styling */
+.chat-message {
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    border-radius: 15px;
+    line-height: 1.5;
+    max-width: 90%;
+}
+
+.chat-message p {
+    margin: 0;
+}
+
+.ai-message {
+    background-color: var(--secondary-color);
+    color: #fff;
+    border-bottom-left-radius: 0;
+    align-self: flex-start;
+}
+
+.user-message {
+    background-color: #333;
+    border-bottom-right-radius: 0;
+    align-self: flex-end;
+}
+/* --- Voice Visualizer Styling --- */
+.voice-visualizer-container {
+    padding-top: 15px;
+    margin-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+#visualizer-label {
+    text-align: center;
+    margin: 0 0 10px 0;
+    font-size: 0.9em;
+    color: #aaa;
+}
+
+.voice-visualizer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 40px;
+    gap: 5px;
+}
+
+.voice-visualizer .bar {
+    width: 8px;
+    height: 5%;
+    background: var(--secondary-color);
+    border-radius: 5px;
+    transition: height 0.2s ease-out;
+}
+
+/* Animation for when the AI is speaking */
+.voice-visualizer.ai-speaking .bar {
+    animation: ai-speak-animation 0.8s infinite ease-in-out alternate;
+}
+
+.voice-visualizer.ai-speaking .bar:nth-child(2) { animation-delay: 0.1s; }
+.voice-visualizer.ai-speaking .bar:nth-child(3) { animation-delay: 0.2s; }
+.voice-visualizer.ai-speaking .bar:nth-child(4) { animation-delay: 0.3s; }
+.voice-visualizer.ai-speaking .bar:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes ai-speak-animation {
+    from {
+        height: 5%;
+    }
+    to {
+        height: 100%;
+    }
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resonance AI Interview</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="interview-style.css">
+</head>
+<body>
+
+    <main class="interview-container">
+        <header class="interview-header">
+            <h1>Resonance AI</h1>
+            <p>Your Authentic Interview Practice Gauntlet</p>
+        </header>
+
+        <section class="interview-layout">
+
+    <div class="left-panel">
+        <div class="video-container">
+            <video id="user-video" autoplay muted></video>
+            <div id="status-indicator" class="status-indicator">
+                Click "Start Interview" to begin
+            </div>
+        </div>
+
+        <div id="ai-question-box" class="ai-question-box">
+            <p id="ai-question-text">Welcome! Click "Start" to begin your interview.</p>
+        </div>
+
+        <button id="control-button">Start Interview</button>
+    </div>
+
+    <div class="right-panel">
+        <div class="chat-container">
+            <h3>Conversation History</h3>
+            <div id="chat-history" class="chat-history">
+    <div class="chat-message ai-message">
+        <p><strong>AI:</strong> Welcome! Click "Start" to begin your interview.</p>
+    </div>
+</div>
+
+<div class="voice-visualizer-container">
+    <p id="visualizer-label">Ready</p>
+    <div id="voice-visualizer" class="voice-visualizer">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </div>
+</div>
+        </div>
+    </div>
+
+</section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
